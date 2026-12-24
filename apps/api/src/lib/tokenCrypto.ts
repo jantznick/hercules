@@ -25,7 +25,7 @@ export function decryptToken(ciphertext: string): string {
   const iv = Buffer.from(ivPart, 'base64url');
   const tag = Buffer.from(tagPart, 'base64url');
   const encrypted = Buffer.from(dataPart, 'base64url');
-  const decipher = crypto.createDecipheriv(ALGORITHM, encryptionKey(), iv);
+  const decipher = crypto.createDecipheriv(ALGORITHM, encryptionKey(), iv, { authTagLength: 16 });
   decipher.setAuthTag(tag);
   return Buffer.concat([decipher.update(encrypted), decipher.final()]).toString('utf8');
 }
